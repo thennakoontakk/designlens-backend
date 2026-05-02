@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DesignLens AR Instructor Dashboard — Monitor student performance, manage quiz questions, and track learning analytics for VR/AR design education.">
+    <title>DesignLens AR — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ═══════════════════════════════════════ -->
+    <!--  LOGIN SCREEN                           -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-card">
+            <div class="login-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="24" r="22" stroke="url(#grad1)" stroke-width="3"/>
+                        <path d="M16 32L24 16L32 32" stroke="url(#grad1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="24" cy="20" r="3" fill="url(#grad1)"/>
+                        <defs>
+                            <linearGradient id="grad1" x1="0" y1="0" x2="48" y2="48">
+                                <stop offset="0%" stop-color="#8B5CF6"/>
+                                <stop offset="100%" stop-color="#06B6D4"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1>DesignLens AR</h1>
+                <p class="login-subtitle" id="login-subtitle">Instructor & Student Portal</p>
+            </div>
+            <form id="login-form" onsubmit="return handleLogin(event)">
+                <div class="input-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" placeholder="Enter your username" required autocomplete="username">
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter password" required autocomplete="current-password">
+                </div>
+                <div id="login-error" class="login-error"></div>
+                <button type="submit" id="login-btn" class="btn btn-primary btn-full">
+                    <span>Sign In</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </form>
+            <p class="login-hint">Instructor: instructor / admin123 &nbsp;|&nbsp; Student: IT22892676 / student123</p>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--  MAIN DASHBOARD                        -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="dashboard" class="dashboard hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="url(#sgrad)" stroke-width="2"/><path d="M11 22L16 10L21 22" stroke="url(#sgrad)" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="14" r="2" fill="url(#sgrad)"/><defs><linearGradient id="sgrad" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs></svg>
+                    <span>DesignLens</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav" id="sidebar-nav">
+                <!-- Instructor nav items -->
+                <a href="#" class="nav-item active instructor-only" data-section="overview" onclick="switchSection('overview')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="nav-item instructor-only" data-section="students" onclick="switchSection('students')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Students</span>
+                </a>
+                <a href="#" class="nav-item instructor-only" data-section="questions" onclick="switchSection('questions')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span>Question Bank</span>
+                </a>
+                <a href="#" class="nav-item instructor-only" data-section="sessions" onclick="switchSection('sessions')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <span>Session Logs</span>
+                </a>
+                <a href="#" class="nav-item instructor-only" data-section="results" onclick="switchSection('results')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span>Results</span>
+                </a>
+                <!-- Student nav items -->
+                <a href="#" class="nav-item student-only active" data-section="my-progress" onclick="switchSection('my-progress')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span>My Progress</span>
+                </a>
+                <a href="#" class="nav-item student-only" data-section="my-results" onclick="switchSection('my-results')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span>My Results</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">IG</div>
+                    <div class="user-details">
+                        <span id="user-name">User</span>
+                        <span class="user-role" id="user-role-label">Instructor</span>
+                    </div>
+                </div>
+                <button class="btn-icon" onclick="handleLogout()" title="Sign Out">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="btn-icon mobile-menu" onclick="toggleSidebar()">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                    <h2 id="section-title">Overview</h2>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-outline" onclick="refreshData()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                        Refresh
+                    </button>
+                    <button class="btn btn-outline" onclick="exportCSV()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Export CSV
+                    </button>
+                </div>
+            </header>
+
+            <!-- ═══════════ OVERVIEW SECTION ═══════════ -->
+            <section id="section-overview" class="content-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #8B5CF6, #6D28D9);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-students">0</span>
+                            <span class="stat-label">Active Students</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #06B6D4, #0891B2);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-sessions">0</span>
+                            <span class="stat-label">Total Sessions</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #10B981, #059669);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-accuracy">0%</span>
+                            <span class="stat-label">Avg. Accuracy</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #F59E0B, #D97706);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-questions">0</span>
+                            <span class="stat-label">Total Questions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <h3>Difficulty Distribution</h3>
+                        <canvas id="chart-difficulty" width="400" height="250"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Questions by Category</h3>
+                        <canvas id="chart-categories" width="400" height="250"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Results Table -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Recent Quiz Results</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="results-table-overview">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Score</th>
+                                    <th>Accuracy</th>
+                                    <th>Avg. Time</th>
+                                    <th>Difficulty</th>
+                                    <th>Session Type</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="results-body-overview">
+                                <tr><td colspan="7" class="empty-state">No results yet. Data will appear when students complete quizzes.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════ STUDENTS SECTION ═══════════ -->
+            <section id="section-students" class="content-section hidden">
+                <div class="section-actions">
+                    <button class="btn btn-primary" onclick="openStudentModal()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>
+                        Add Student
+                    </button>
+                </div>
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Student Performance Overview</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="students-table">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Name</th>
+                                    <th>Sessions</th>
+                                    <th>Best Score</th>
+                                    <th>Avg. Accuracy</th>
+                                    <th>Highest Difficulty</th>
+                                    <th>Last Active</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="students-body">
+                                <tr><td colspan="7" class="empty-state">No student data available.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Student Detail Drilldown -->
+                <div id="student-detail" class="detail-card hidden">
+                    <div class="detail-header">
+                        <h3 id="detail-student-name">Student Details</h3>
+                        <button class="btn btn-outline btn-sm" onclick="closeStudentDetail()">Close</button>
+                    </div>
+                    <div class="detail-body">
+                        <div class="detail-stats" id="detail-stats"></div>
+                        <div class="chart-card" style="margin-top: 1rem;">
+                            <h4>Score History</h4>
+                            <canvas id="chart-student-history" width="600" height="250"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════ QUESTIONS SECTION ═══════════ -->
+            <section id="section-questions" class="content-section hidden">
+                <div class="section-actions">
+                    <button class="btn btn-primary" onclick="openQuestionModal()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        Add Question
+                    </button>
+                    <div class="filter-group">
+                        <select id="filter-category" onchange="filterQuestions()">
+                            <option value="">All Categories</option>
+                            <option value="Balance">Balance</option>
+                            <option value="Contrast">Contrast</option>
+                            <option value="Rhythm">Rhythm</option>
+                            <option value="ColorHarmony">Color Harmony</option>
+                            <option value="Composition">Composition</option>
+                            <option value="Typography">Typography</option>
+                        </select>
+                        <select id="filter-difficulty" onchange="filterQuestions()">
+                            <option value="">All Difficulties</option>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-card">
+                    <div class="table-wrapper">
+                        <table id="questions-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Question</th>
+                                    <th>Category</th>
+                                    <th>Difficulty</th>
+                                    <th>Options</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="questions-body">
+                                <tr><td colspan="6" class="empty-state">Loading questions...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════ SESSION LOGS SECTION ═══════════ -->
+            <section id="section-sessions" class="content-section hidden">
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Session Interaction Logs</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="sessions-table">
+                            <thead>
+                                <tr>
+                                    <th>Log ID</th>
+                                    <th>Student ID</th>
+                                    <th>Timestamp</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sessions-body">
+                                <tr><td colspan="4" class="empty-state">No session logs recorded yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Session Log Detail -->
+                <div id="session-detail" class="detail-card hidden">
+                    <div class="detail-header">
+                        <h3>Session Log Detail</h3>
+                        <button class="btn btn-outline btn-sm" onclick="document.getElementById('session-detail').classList.add('hidden')">Close</button>
+                    </div>
+                    <pre id="session-detail-content" class="log-viewer"></pre>
+                </div>
+            </section>
+
+            <!-- ═══════════ RESULTS SECTION ═══════════ -->
+            <section id="section-results" class="content-section hidden">
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>All Quiz Results</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="all-results-table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Score</th>
+                                    <th>Total</th>
+                                    <th>Accuracy</th>
+                                    <th>Avg. Time</th>
+                                    <th>Duration</th>
+                                    <th>Difficulty</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="all-results-body">
+                                <tr><td colspan="9" class="empty-state">No results yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════ STUDENT: MY PROGRESS ═══════════ -->
+            <section id="section-my-progress" class="content-section hidden">
+                <div class="student-welcome" id="student-welcome">
+                    <h2>Welcome back! 👋</h2>
+                    <p>Track your AR learning journey and design quiz progress.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #8B5CF6, #6D28D9);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="sp-sessions">0</span>
+                            <span class="stat-label">Total Sessions</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #10B981, #059669);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="sp-accuracy">0%</span>
+                            <span class="stat-label">Avg. Accuracy</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #F59E0B, #D97706);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="sp-best">0</span>
+                            <span class="stat-label">Best Score</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #EF4444, #DC2626);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="sp-difficulty">Easy</span>
+                            <span class="stat-label">Highest Level</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Score Progression Chart -->
+                <div class="charts-row">
+                    <div class="chart-card" style="flex:2">
+                        <h3>📈 Score Progression</h3>
+                        <canvas id="chart-sp-progression" width="600" height="250"></canvas>
+                    </div>
+                    <div class="chart-card" style="flex:1">
+                        <h3>📊 Question Categories</h3>
+                        <canvas id="chart-sp-categories" width="300" height="250"></canvas>
+                    </div>
+                </div>
+
+                <!-- Performance Summary -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Performance Summary</h3>
+                    </div>
+                    <div class="student-summary" id="student-summary">
+                        <div class="summary-row">
+                            <span class="summary-label">Total Score</span>
+                            <span class="summary-value" id="sp-total-score">0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Total Questions Attempted</span>
+                            <span class="summary-value" id="sp-total-qs">0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Avg Response Time</span>
+                            <span class="summary-value" id="sp-avg-time">0s</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Learning Status</span>
+                            <span class="summary-value" id="sp-status">Getting Started</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════ STUDENT: MY RESULTS ═══════════ -->
+            <section id="section-my-results" class="content-section hidden">
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>My Quiz History</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="my-results-table">
+                            <thead>
+                                <tr>
+                                    <th>Session</th>
+                                    <th>Score</th>
+                                    <th>Total</th>
+                                    <th>Accuracy</th>
+                                    <th>Avg. Time</th>
+                                    <th>Duration</th>
+                                    <th>Difficulty</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="my-results-body">
+                                <tr><td colspan="9" class="empty-state">No quiz results yet. Complete quizzes in the AR app to see your history here.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ═══════════ QUESTION MODAL ═══════════ -->
+    <div id="question-modal" class="modal hidden">
+        <div class="modal-backdrop" onclick="closeQuestionModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Question</h3>
+                <button class="btn-icon" onclick="closeQuestionModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="question-form" onsubmit="return handleQuestionSubmit(event)">
+                <input type="hidden" id="q-edit-id">
+                <div class="input-group">
+                    <label for="q-text">Question Text</label>
+                    <textarea id="q-text" rows="3" required placeholder="Enter the quiz question..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="q-category">Category</label>
+                        <select id="q-category" required>
+                            <option value="Balance">Balance</option>
+                            <option value="Contrast">Contrast</option>
+                            <option value="Rhythm">Rhythm</option>
+                            <option value="ColorHarmony">Color Harmony</option>
+                            <option value="Composition">Composition</option>
+                            <option value="Typography">Typography</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="q-difficulty">Difficulty</label>
+                        <select id="q-difficulty" required>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group"><label>Option A</label><input type="text" id="q-opt0" required placeholder="First option"></div>
+                <div class="input-group"><label>Option B</label><input type="text" id="q-opt1" required placeholder="Second option"></div>
+                <div class="input-group"><label>Option C</label><input type="text" id="q-opt2" required placeholder="Third option"></div>
+                <div class="input-group"><label>Option D</label><input type="text" id="q-opt3" required placeholder="Fourth option"></div>
+                <div class="input-group">
+                    <label for="q-correct">Correct Answer</label>
+                    <select id="q-correct" required>
+                        <option value="0">Option A</option>
+                        <option value="1">Option B</option>
+                        <option value="2">Option C</option>
+                        <option value="3">Option D</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="q-feedback">Feedback (shown after answering)</label>
+                    <textarea id="q-feedback" rows="2" placeholder="Explanation for the correct answer..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeQuestionModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="q-submit-btn">Add Question</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ═══════════ STUDENT MODAL ═══════════ -->
+    <div id="student-modal" class="modal hidden">
+        <div class="modal-backdrop" onclick="closeStudentModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Register New Student</h3>
+                <button class="btn-icon" onclick="closeStudentModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="student-form" onsubmit="return handleStudentSubmit(event)">
+                <div class="input-group">
+                    <label for="s-username">Student ID (Username)</label>
+                    <input type="text" id="s-username" required placeholder="e.g. IT22892676">
+                </div>
+                <div class="input-group">
+                    <label for="s-name">Full Name</label>
+                    <input type="text" id="s-name" required placeholder="Enter student's full name">
+                </div>
+                <div class="input-group">
+                    <label for="s-password">Initial Password</label>
+                    <input type="password" id="s-password" required placeholder="Set a temporary password">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeStudentModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Register Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

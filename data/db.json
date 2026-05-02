@@ -1,0 +1,631 @@
+{
+  "users": [
+    {
+      "id": "instructor_001",
+      "username": "instructor",
+      "password": "admin123",
+      "name": "Mr. Ishara Gamage",
+      "role": "instructor",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "IT22892676",
+      "username": "IT22892676",
+      "password": "student123",
+      "name": "Kirindage S.N.Y",
+      "role": "student",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "IT22069645",
+      "username": "IT22069645",
+      "password": "123456",
+      "name": "wijethunga",
+      "role": "student",
+      "createdAt": "2026-05-02T09:46:24.661Z"
+    },
+    {
+      "id": "IT22069646",
+      "username": "IT22069646",
+      "password": "123456",
+      "name": "wijethunga",
+      "role": "student",
+      "createdAt": "2026-05-02T09:47:28.973Z"
+    },
+    {
+      "id": "k",
+      "username": "k",
+      "password": "k",
+      "name": "k",
+      "role": "student",
+      "createdAt": "2026-05-02T11:13:49.240Z"
+    },
+    {
+      "id": "it22096920",
+      "username": "it22096920",
+      "password": "123456",
+      "name": "kavindu",
+      "role": "student",
+      "createdAt": "2026-05-02T12:56:26.157Z"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q001",
+      "questionText": "Which design principle divides the frame into 9 equal sections using two horizontal and two vertical lines?",
+      "options": [
+        "Golden Ratio",
+        "Rule of Thirds",
+        "Symmetry",
+        "Leading Lines"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "The Rule of Thirds places key elements along these lines or at their intersections for balanced compositions.",
+      "difficulty": "Easy",
+      "category": "Composition",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q002",
+      "questionText": "What is the approximate value of the Golden Ratio?",
+      "options": [
+        "1.414",
+        "1.618",
+        "2.236",
+        "3.142"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "The Golden Ratio (phi) is approximately 1.618 and is found extensively in nature and art.",
+      "difficulty": "Easy",
+      "category": "Composition",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q003",
+      "questionText": "What does 'contrast' in design refer to?",
+      "options": [
+        "Using similar colors",
+        "Difference between elements",
+        "Repeating patterns",
+        "Aligning objects"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Contrast highlights differences between elements (color, size, shape) to create visual interest and hierarchy.",
+      "difficulty": "Easy",
+      "category": "Contrast",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q004",
+      "questionText": "Which color scheme uses colors directly opposite each other on the color wheel?",
+      "options": [
+        "Analogous",
+        "Triadic",
+        "Complementary",
+        "Monochromatic"
+      ],
+      "correctAnswerIndex": 2,
+      "feedback": "Complementary colors (e.g., red & green, blue & orange) create strong contrast and visual vibrance.",
+      "difficulty": "Easy",
+      "category": "ColorHarmony",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q005",
+      "questionText": "What is 'visual hierarchy' in design?",
+      "options": [
+        "Arranging elements by size only",
+        "Guiding the viewer's eye through importance",
+        "Using only one font",
+        "Making everything equal"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Visual hierarchy uses size, color, contrast, and placement to guide the viewer's attention to the most important elements first.",
+      "difficulty": "Easy",
+      "category": "Composition",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q006",
+      "questionText": "What type of balance mirrors elements on both sides of a central axis?",
+      "options": [
+        "Asymmetrical",
+        "Symmetrical",
+        "Radial",
+        "Mosaic"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Symmetrical balance creates a mirror effect, giving a sense of stability and formality.",
+      "difficulty": "Easy",
+      "category": "Balance",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q007",
+      "questionText": "What is a monochromatic color scheme?",
+      "options": [
+        "Using all primary colors",
+        "Variations of a single hue",
+        "Black and white only",
+        "Random color selection"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "A monochromatic scheme uses different tints, shades, and tones of a single hue for a cohesive, unified look.",
+      "difficulty": "Easy",
+      "category": "ColorHarmony",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q008",
+      "questionText": "What does 'alignment' refer to in design?",
+      "options": [
+        "Making all elements the same size",
+        "Placing elements along a common edge or axis",
+        "Using only vertical layouts",
+        "Spacing elements randomly"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Alignment creates visual connection between elements, producing a cleaner, more organized design.",
+      "difficulty": "Easy",
+      "category": "Composition",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q009",
+      "questionText": "What is 'repetition' in visual design?",
+      "options": [
+        "Copying an entire layout",
+        "Reusing visual elements throughout a design",
+        "Using the same font size everywhere",
+        "Duplicating content"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Repetition strengthens design unity by reusing consistent elements like colors, shapes, textures, or fonts.",
+      "difficulty": "Easy",
+      "category": "Rhythm",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q010",
+      "questionText": "What is the role of a 'focal point' in a composition?",
+      "options": [
+        "To fill empty space",
+        "To draw the viewer's attention to the most important area",
+        "To add symmetry",
+        "To create borders"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "A focal point is the area of emphasis that attracts attention first, created through contrast, size, or placement.",
+      "difficulty": "Easy",
+      "category": "Composition",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q011",
+      "questionText": "Which type of balance uses different elements of equal visual weight on either side?",
+      "options": [
+        "Symmetrical Balance",
+        "Asymmetrical Balance",
+        "Radial Balance",
+        "Crystallographic Balance"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Asymmetrical balance creates visual equilibrium using different but equally weighted elements.",
+      "difficulty": "Medium",
+      "category": "Balance",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q012",
+      "questionText": "In color theory, what are analogous colors?",
+      "options": [
+        "Colors opposite on the wheel",
+        "Colors next to each other on the wheel",
+        "Black and white only",
+        "Primary colors only"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Analogous colors sit adjacent on the color wheel and create harmonious, comfortable designs.",
+      "difficulty": "Medium",
+      "category": "ColorHarmony",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q013",
+      "questionText": "What is 'rhythm' in visual design?",
+      "options": [
+        "Background music in presentations",
+        "Repetition of visual elements to create movement",
+        "Using only curved lines",
+        "Random placement of objects"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Rhythm uses repeated patterns, colors, or shapes to create a sense of organized movement and flow.",
+      "difficulty": "Medium",
+      "category": "Rhythm",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q014",
+      "questionText": "What is the '60-30-10' rule in color design?",
+      "options": [
+        "Screen resolution ratio",
+        "Color proportion guideline",
+        "Animation timing rule",
+        "Typography sizing rule"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "The 60-30-10 rule suggests using a dominant color (60%), secondary color (30%), and accent color (10%) for balanced designs.",
+      "difficulty": "Medium",
+      "category": "ColorHarmony",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q015",
+      "questionText": "What does 'white space' (negative space) accomplish in design?",
+      "options": [
+        "Wastes screen area",
+        "Reduces content visibility",
+        "Improves readability and focus",
+        "Is only used in minimalist designs"
+      ],
+      "correctAnswerIndex": 2,
+      "feedback": "White space gives elements room to breathe, improves readability, and helps guide the viewer's focus to key content.",
+      "difficulty": "Medium",
+      "category": "Composition",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q016",
+      "questionText": "What is 'radial balance' in design?",
+      "options": [
+        "Elements arranged along a diagonal",
+        "Elements radiating outward from a central point",
+        "Random arrangement of shapes",
+        "Vertical stacking of elements"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Radial balance arranges elements symmetrically around a central point, like spokes on a wheel, creating focus and movement.",
+      "difficulty": "Medium",
+      "category": "Balance",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q017",
+      "questionText": "What does 'proximity' in design mean?",
+      "options": [
+        "Elements should be far apart",
+        "Related elements should be placed close together",
+        "All elements must overlap",
+        "Spacing must always be equal"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Proximity groups related items together, creating visual relationships and reducing clutter for better comprehension.",
+      "difficulty": "Medium",
+      "category": "Composition",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q018",
+      "questionText": "What is 'alternating rhythm' in design?",
+      "options": [
+        "Using the same element repeatedly",
+        "Alternating between two or more elements in a pattern",
+        "Gradually increasing element size",
+        "Random placement of shapes"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Alternating rhythm creates visual interest by switching between different elements (A-B-A-B) in a predictable pattern.",
+      "difficulty": "Medium",
+      "category": "Rhythm",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q019",
+      "questionText": "What is 'value' in the context of color theory?",
+      "options": [
+        "The monetary worth of a color",
+        "The lightness or darkness of a color",
+        "The intensity of a color",
+        "The temperature of a color"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Value refers to how light or dark a color is. High value = light (tints), low value = dark (shades). It's essential for creating contrast and depth.",
+      "difficulty": "Medium",
+      "category": "ColorHarmony",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q020",
+      "questionText": "What is the purpose of 'leading lines' in composition?",
+      "options": [
+        "To create borders around elements",
+        "To guide the viewer's eye toward the focal point",
+        "To add decorative patterns",
+        "To separate content sections"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Leading lines are visual paths that direct the viewer's gaze through the composition toward the main subject or focal point.",
+      "difficulty": "Medium",
+      "category": "Composition",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q021",
+      "questionText": "In the Fibonacci sequence applied to design, what is the ratio between consecutive numbers as they approach infinity?",
+      "options": [
+        "Pi (3.14159)",
+        "Phi (1.618)",
+        "Euler's number (2.718)",
+        "Square root of 2 (1.414)"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "The ratio between consecutive Fibonacci numbers converges to Phi (1.618...), the Golden Ratio, widely used in art and architecture.",
+      "difficulty": "Hard",
+      "category": "Composition",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q022",
+      "questionText": "Which design principle explains why a large dark shape can be balanced by a small bright shape?",
+      "options": [
+        "Proximity",
+        "Visual weight through value contrast",
+        "Alignment",
+        "Repetition"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Visual weight is influenced by value (lightness/darkness). Bright elements on dark backgrounds carry more visual weight, allowing smaller elements to balance larger ones.",
+      "difficulty": "Hard",
+      "category": "Balance",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q023",
+      "questionText": "What is a 'triadic' color scheme?",
+      "options": [
+        "Three shades of one color",
+        "Three colors equally spaced on the color wheel",
+        "Three complementary pairs",
+        "Three analogous colors"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Triadic schemes use three colors evenly spaced (120° apart) on the color wheel, offering vibrant contrast while maintaining harmony.",
+      "difficulty": "Hard",
+      "category": "ColorHarmony",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q024",
+      "questionText": "In Gestalt theory, what does the principle of 'closure' state?",
+      "options": [
+        "Elements close together are grouped",
+        "The mind completes incomplete shapes",
+        "Similar elements are perceived as a group",
+        "Elements share a common fate"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Closure is the mind's tendency to fill in missing parts of a shape to perceive a complete, recognizable form.",
+      "difficulty": "Hard",
+      "category": "Composition",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q025",
+      "questionText": "What distinguishes 'progressive rhythm' from 'regular rhythm' in design?",
+      "options": [
+        "Progressive uses random spacing",
+        "Progressive shows gradual change in a repeated element",
+        "Regular rhythm is always vertical",
+        "There is no difference"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Progressive rhythm occurs when a sequence of elements shows a gradual change (e.g., increasing size, shifting color), creating dynamic visual movement.",
+      "difficulty": "Hard",
+      "category": "Rhythm",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q026",
+      "questionText": "What is a 'split-complementary' color scheme?",
+      "options": [
+        "Two colors next to each other",
+        "A base color plus the two colors adjacent to its complement",
+        "Three primary colors",
+        "A single color with black and white"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Split-complementary uses a base color and the two colors adjacent to its complement, providing contrast with less tension than a full complementary scheme.",
+      "difficulty": "Hard",
+      "category": "ColorHarmony",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q027",
+      "questionText": "In Gestalt psychology, what does the 'figure-ground' principle describe?",
+      "options": [
+        "How colors interact with each other",
+        "The tendency to perceive objects as either foreground or background",
+        "How rhythm creates movement",
+        "The arrangement of typography"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Figure-ground describes how we instinctively separate visual elements into a 'figure' (subject) and 'ground' (background), creating depth and focus.",
+      "difficulty": "Hard",
+      "category": "Composition",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q028",
+      "questionText": "What is 'visual tension' in design?",
+      "options": [
+        "Making the design stressful to look at",
+        "Creating a sense of energy through deliberate imbalance or contrast",
+        "Using only sharp angles",
+        "Avoiding all white space"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Visual tension is the intentional use of opposing forces (size, direction, placement) to create energy, dynamism, and viewer engagement.",
+      "difficulty": "Hard",
+      "category": "Balance",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q029",
+      "questionText": "How does 'color temperature' affect the perception of space in design?",
+      "options": [
+        "It has no effect on perception",
+        "Warm colors recede while cool colors advance",
+        "Warm colors advance while cool colors recede",
+        "Only brightness affects perception"
+      ],
+      "correctAnswerIndex": 2,
+      "feedback": "Warm colors (red, orange, yellow) appear to advance or come forward, while cool colors (blue, green, purple) seem to recede, creating depth.",
+      "difficulty": "Hard",
+      "category": "ColorHarmony",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q030",
+      "questionText": "What is the 'Gestalt principle of similarity'?",
+      "options": [
+        "Elements that look alike are perceived as part of the same group",
+        "Elements close together form a group",
+        "The mind fills in missing information",
+        "Elements moving together are grouped"
+      ],
+      "correctAnswerIndex": 0,
+      "feedback": "Similarity means that elements sharing visual characteristics (color, shape, size, texture) are perceived as related or belonging to the same group.",
+      "difficulty": "Hard",
+      "category": "Composition",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q031",
+      "questionText": "What is 'kerning' in typography?",
+      "options": [
+        "The spacing between lines of text",
+        "The adjustment of space between individual letter pairs",
+        "The overall thickness of a typeface",
+        "The size of the font"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Kerning adjusts the spacing between specific character pairs to achieve visually consistent and readable text.",
+      "difficulty": "Medium",
+      "category": "Typography",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q032",
+      "questionText": "What is the difference between 'serif' and 'sans-serif' typefaces?",
+      "options": [
+        "Serif fonts are larger",
+        "Serif fonts have small decorative strokes at letter ends",
+        "Sans-serif fonts are always bold",
+        "There is no difference"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Serif fonts (like Times New Roman) have small strokes at the ends of characters. Sans-serif fonts (like Arial) do not, giving a cleaner, modern look.",
+      "difficulty": "Easy",
+      "category": "Typography",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q033",
+      "questionText": "What is 'leading' (line spacing) in typography?",
+      "options": [
+        "The weight of a font",
+        "The vertical space between lines of text",
+        "The horizontal space between characters",
+        "The indentation of paragraphs"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Leading controls the vertical space between baselines of text. Proper leading improves readability and visual comfort.",
+      "difficulty": "Medium",
+      "category": "Typography",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q034",
+      "questionText": "What is 'type hierarchy' and why is it important?",
+      "options": [
+        "Using only one font throughout",
+        "Organizing text by visual importance using size, weight, and style",
+        "Placing all text at the same size",
+        "Alphabetical ordering of content"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Type hierarchy uses variations in font size, weight, color, and style to establish a clear reading order and guide users through content.",
+      "difficulty": "Hard",
+      "category": "Typography",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    },
+    {
+      "id": "q035",
+      "questionText": "What is 'contrast ratio' and why does it matter in accessible design?",
+      "options": [
+        "The size difference between headings and body text",
+        "The luminance difference between foreground and background colors",
+        "The number of colors used in a palette",
+        "The spacing between elements"
+      ],
+      "correctAnswerIndex": 1,
+      "feedback": "Contrast ratio measures the luminance difference between text and its background. WCAG guidelines recommend at least 4.5:1 for normal text to ensure readability for all users.",
+      "difficulty": "Hard",
+      "category": "Contrast",
+      "createdBy": "instructor_001",
+      "createdAt": "2025-07-01T00:00:00Z"
+    }
+  ],
+  "results": [
+    {
+      "id": "r_1ae208a0",
+      "studentId": "IT22892676",
+      "studentName": "Kirindage S.N.Y",
+      "score": 8,
+      "totalQuestions": 10,
+      "accuracy": 80,
+      "averageResponseTime": 4.5,
+      "sessionDuration": 120,
+      "difficultyReached": "Medium",
+      "sessionType": "AR",
+      "timestamp": "2026-05-01T08:31:18.483Z",
+      "receivedAt": "2026-05-01T08:31:18.483Z"
+    }
+  ],
+  "sessionLogs": []
+}
